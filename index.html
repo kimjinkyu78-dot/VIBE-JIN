@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="대한민국 수도 서울 — 역사와 혁신이 공존하는 글로벌 도시를 만나보세요." />
+  <title>서울특별시 | Seoul, South Korea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-ko">서울</span>
+        <span class="nav__logo-en">SEOUL</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#attractions">명소</a></li>
+        <li><a href="#food">미식</a></li>
+        <li><a href="#culture">문화</a></li>
+        <li><a href="#visit" class="nav__cta">방문하기</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal">대한민국 수도 · Capital of Korea</p>
+      <h1 class="hero__title reveal">
+        <span class="hero__title-ko">서울특별시</span>
+        <span class="hero__title-en">Where Tradition Meets Tomorrow</span>
+      </h1>
+      <p class="hero__desc reveal">
+        600년 역사의 궁궐과 초고층 빌딩이 어우러진 도시.<br />
+        한강을 품은 서울에서, 살아 숨 쉬는 대한민국의 심장을 느껴보세요.
+      </p>
+      <div class="hero__actions reveal">
+        <a href="#attractions" class="btn btn--primary">명소 둘러보기</a>
+        <a href="#visit" class="btn btn--outline">여행 정보</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stat reveal">
+          <span class="stat__number" data-target="972">0</span>
+          <span class="stat__unit">만+</span>
+          <p class="stat__label">인구</p>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__number" data-target="25">0</span>
+          <span class="stat__unit">개</span>
+          <p class="stat__label">자치구</p>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__number" data-target="605">0</span>
+          <span class="stat__unit">년</span>
+          <p class="stat__label">수도 역사</p>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__number" data-target="37">0</span>
+          <span class="stat__unit">위</span>
+          <p class="stat__label">글로벌 도시 순위</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__text reveal">
+          <span class="section-label">About Seoul</span>
+          <h2 class="section-title">역사 위에 세워진<br />미래의 도시</h2>
+          <p>
+            서울은 조선 왕조 500년의 수도였던 한양에서 시작되어, 오늘날 아시아를 대표하는
+            글로벌 메가시티로 성장했습니다. 경복궁의 기와지붕 너머로 N서울타워가 솟아 있고,
+            전통 시장 골목에서는 최신 K-컬처가 피어납니다.
+          </p>
+          <p>
+            넓은 한강 공원, 세계적 수준의 대중교통, 그리고 사계절 아름다운 자연이
+            서울을 살기 좋은 도시로 만듭니다.
+          </p>
+        </div>
+        <div class="about__visual reveal">
+          <div class="about__image about__image--main"></div>
+          <div class="about__image about__image--sub"></div>
+          <div class="about__badge">
+            <span class="about__badge-year">1394</span>
+            <span class="about__badge-text">수도<br />지정</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="attractions" id="attractions">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Attractions</span>
+        <h2 class="section-title">꼭 가봐야 할 서울</h2>
+        <p class="section-desc">고궁부터 현대 건축까지, 서울의 매력을 담은 대표 명소들</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__image card__image--gyeongbokgung"></div>
+          <div class="card__body">
+            <span class="card__tag">역사</span>
+            <h3 class="card__title">경복궁</h3>
+            <p class="card__desc">조선 왕조의 정궁. 웅장한 근정전과 수문장 교대식이 유명합니다.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__image card__image--namsan"></div>
+          <div class="card__body">
+            <span class="card__tag">랜드마크</span>
+            <h3 class="card__title">N서울타워</h3>
+            <p class="card__desc">남산 정상의 상징적 타워. 서울 전경을 한눈에 담을 수 있습니다.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__image card__image--hanriver"></div>
+          <div class="card__body">
+            <span class="card__tag">자연</span>
+            <h3 class="card__title">한강공원</h3>
+            <p class="card__desc">시민의 휴식 공간. 자전거, 피크닉, 야경 명소로 사랑받습니다.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__image card__image--bukchon"></div>
+          <div class="card__body">
+            <span class="card__tag">문화</span>
+            <h3 class="card__title">북촌한옥마을</h3>
+            <p class="card__desc">전통 한옥이 보존된 골목. 고즈넉한 서울의 옛 멋을 느낄 수 있습니다.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__image card__image--dongdaemun"></div>
+          <div class="card__body">
+            <span class="card__tag">쇼핑</span>
+            <h3 class="card__title">동대문디자인플라자</h3>
+            <p class="card__desc">자하 하디드가 설계한 미래적 건축물. 24시간 쇼핑과 문화의 중심.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card__image card__image--lotte"></div>
+          <div class="card__body">
+            <span class="card__tag">전망</span>
+            <h3 class="card__title">롯데월드타워</h3>
+            <p class="card__desc">555m, 한국 최고층 빌딩. 서울 스카이라인의 새로운 랜드마크.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="food" id="food">
+    <div class="container">
+      <div class="food__grid">
+        <div class="food__intro reveal">
+          <span class="section-label">Gastronomy</span>
+          <h2 class="section-title">서울의 맛</h2>
+          <p>
+            미슐랭 스타 레스토랑부터 골목길 포장마차까지,
+            서울은 세계 최고 수준의 미식 도시입니다.
+          </p>
+        </div>
+        <div class="food__items">
+          <div class="food__item reveal">
+            <div class="food__item-icon">🥩</div>
+            <h3>한우 &amp; 삼겹살</h3>
+            <p>명동·강남의 프리미엄 한우부터 을지로 골목의 삼겹살까지</p>
+          </div>
+          <div class="food__item reveal">
+            <div class="food__item-icon">🍜</div>
+            <h3>국밥 &amp; 칼국수</h3>
+            <p>서울의 아침을 여는 따뜻한 한 그릇</p>
+          </div>
+          <div class="food__item reveal">
+            <div class="food__item-icon">🍢</div>
+            <h3>길거리 음식</h3>
+            <p>떡볶이, 순대, 호떡 — 명동·광장시장의 필수 코스</p>
+          </div>
+          <div class="food__item reveal">
+            <div class="food__item-icon">☕</div>
+            <h3>카페 문화</h3>
+            <p>성수·한남·연남, 개성 넘치는 서울 카페 거리</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="culture" id="culture">
+    <div class="container">
+      <div class="culture__banner reveal">
+        <div class="culture__content">
+          <span class="section-label section-label--light">Culture</span>
+          <h2 class="section-title section-title--light">K-컬처의 발신지</h2>
+          <p>
+            K-Pop, K-Drama, K-Beauty — 전 세계를 사로잡은 한류의 중심지가 바로 서울입니다.
+            홍대의 인디 뮤직, 강남의 엔터테인먼트, 이태원의 다문화 — 서울은 끊임없이
+            새로운 문화를 만들어갑니다.
+          </p>
+          <div class="culture__tags">
+            <span>K-Pop</span>
+            <span>K-Drama</span>
+            <span>K-Beauty</span>
+            <span>K-Food</span>
+            <span>K-Fashion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="transport">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Transportation</span>
+        <h2 class="section-title">어디든 빠르게</h2>
+        <p class="section-desc">세계 최고 수준의 대중교통으로 서울을 자유롭게 누비세요</p>
+      </div>
+      <div class="transport__grid">
+        <div class="transport__item reveal">
+          <div class="transport__icon">🚇</div>
+          <h3>지하철</h3>
+          <p>9개 노선, 300+ 역. 영어·중국어·일본어 안내 지원</p>
+        </div>
+        <div class="transport__item reveal">
+          <div class="transport__icon">🚌</div>
+          <h3>버스</h3>
+          <p>간선·지선·광역버스로 도시 전역을 연결</p>
+        </div>
+        <div class="transport__item reveal">
+          <div class="transport__icon">✈️</div>
+          <h3>인천공항</h3>
+          <p>AREX로 서울역까지 43분. 세계 최고 공항 중 하나</p>
+        </div>
+        <div class="transport__item reveal">
+          <div class="transport__icon">🚲</div>
+          <h3>따릉이</h3>
+          <p>공공 자전거로 한강과 도심을 친환경 여행</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="container">
+      <div class="visit__card reveal">
+        <h2>서울에서의 특별한 순간을<br />만들어 보세요</h2>
+        <p>사계절 내내 다른 매력을 선사하는 서울. 지금 바로 여행을 계획해 보세요.</p>
+        <div class="visit__actions">
+          <a href="https://www.visitseoul.net" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--lg">공식 관광 사이트</a>
+          <a href="https://www.seoul.go.kr" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg btn--light">서울시청</a>
+        </div>
+        <div class="visit__seasons">
+          <div class="visit__season">
+            <span>🌸</span>
+            <strong>봄</strong>
+            <small>벚꽃 축제</small>
+          </div>
+          <div class="visit__season">
+            <span>🌿</span>
+            <strong>여름</strong>
+            <small>한강 피크닉</small>
+          </div>
+          <div class="visit__season">
+            <span>🍂</span>
+            <strong>가을</strong>
+            <small>단풍 명소</small>
+          </div>
+          <div class="visit__season">
+            <span>❄️</span>
+            <strong>겨울</strong>
+            <small>빛 축제</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="footer__logo">서울 SEOUL</span>
+          <p>대한민국 수도 서울특별시<br />Dynamic &amp; Cultural Capital of Asia</p>
+        </div>
+        <div class="footer__links">
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#about">서울 소개</a></li>
+            <li><a href="#attractions">관광 명소</a></li>
+            <li><a href="#food">미식</a></li>
+            <li><a href="#culture">문화</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>공식 사이트</h4>
+          <ul>
+            <li><a href="https://www.seoul.go.kr" target="_blank" rel="noopener noreferrer">서울특별시청</a></li>
+            <li><a href="https://www.visitseoul.net" target="_blank" rel="noopener noreferrer">Visit Seoul</a></li>
+            <li><a href="https://english.seoul.go.kr" target="_blank" rel="noopener noreferrer">Seoul Global Center</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 서울특별시 랜딩페이지. 비공식 팬 페이지입니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
