@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TOCK</string>
+    <string name="title_activity_main">TOCK</string>
+    <string name="package_name">com.tock.metronome</string>
+    <string name="custom_url_scheme">com.tock.metronome</string>
+</resources>
