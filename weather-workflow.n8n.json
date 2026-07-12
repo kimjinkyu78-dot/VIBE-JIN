@@ -1,0 +1,341 @@
+{
+  "name": "Weather Report",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [0, -160],
+      "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "loc-001-aaaa-bbbb-cccc-ddddeeee0001",
+              "name": "location",
+              "value": "Seoul, South Korea",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [224, -80],
+      "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "name": "Set Location"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Please provide the current weather and today's forecast for the following location: {{ $json.location }}.\n\nInstructions:\n1. Use the \"Geocode Location\" tool to convert the location name into latitude and longitude.\n2. Use the \"Get Weather\" tool with those coordinates to fetch weather data.\n3. Write the entire response in Korean.\n4. Do not include personal opinions or advice.\n5. Format the report title as \"Weather Report.\"\n6. Include: current temperature, feels-like temperature, weather condition, humidity, wind speed, precipitation (if any), and today's high/low temperatures.\n7. Keep the summary clear and concise.\n\ntoday is {{ $today }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [448, -80],
+      "id": "d4e5f6a7-b8c9-0123-defa-234567890123",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Geocode a city or place name into latitude and longitude using Open-Meteo Geocoding API. Always call this first before Get Weather.",
+        "url": "https://geocoding-api.open-meteo.com/v1/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $fromAI('location', 'City or place name to look up, e.g. Seoul or Tokyo', 'string') }}"
+            },
+            {
+              "name": "count",
+              "value": "1"
+            },
+            {
+              "name": "language",
+              "value": "en"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [400, 160],
+      "id": "e5f6a7b8-c9d0-1234-efab-345678901234",
+      "name": "Geocode Location"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Fetch current weather and today's forecast from Open-Meteo. Requires latitude and longitude from the Geocode Location tool.",
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $fromAI('latitude', 'Latitude from geocoding result', 'number') }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $fromAI('longitude', 'Longitude from geocoding result', 'number') }}"
+            },
+            {
+              "name": "current",
+              "value": "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation"
+            },
+            {
+              "name": "daily",
+              "value": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum"
+            },
+            {
+              "name": "timezone",
+              "value": "auto"
+            },
+            {
+              "name": "forecast_days",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [560, 160],
+      "id": "f6a7b8c9-d0e1-2345-fabc-456789012345",
+      "name": "Get Weather"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-001-aaaa-bbbb-cccc-ddddeeee0002",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [720, -80],
+      "id": "a7b8c9d0-e1f2-3456-abcd-567890123456",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "kimjinkyu78@gmail.com",
+        "subject": "오늘의 날씨",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [944, -160],
+      "id": "b8c9d0e1-f2a3-4567-bcde-678901234567",
+      "name": "Send a message",
+      "webhookId": "576e3885-8fa1-4c8d-9471-f20c97fabbbc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cMxFjKvNDJeAEqXb",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "janggu18@naver.com",
+        "subject": "오늘의 날씨",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [944, 0],
+      "id": "c9d0e1f2-a3b4-5678-cdef-789012345678",
+      "name": "Send a message1",
+      "webhookId": "576e3885-8fa1-4c8d-9471-f20c97fabbbc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cMxFjKvNDJeAEqXb",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [320, 280],
+      "id": "d0e1f2a3-b4c5-6789-defa-890123456789",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [480, 280],
+      "id": "e1f2a3b4-c5d6-7890-efab-901234567890",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "bomfY7c1hsKvZbCN",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Location",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Location",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Location": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Geocode Location": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
