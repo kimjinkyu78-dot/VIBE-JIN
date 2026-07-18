@@ -79,9 +79,7 @@ async def reset(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text("대화 문맥을 초기화했습니다.")
 
 
-async def handle_message(
-    update: Update, context: ContextTypes.DEFAULT_TYPE
-) -> None:
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     settings: Settings = context.application.bot_data["settings"]
     if not is_allowed(update, settings.allowed_user_ids) or not update.message:
         return
@@ -127,8 +125,18 @@ async def handle_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> No
     LOGGER.error("Unhandled Telegram bot error", exc_info=context.error)
 
 
+async def close_openai_client(application: Application) -> None:
+    client: AsyncOpenAI = application.bot_data["openai_client"]
+    await client.close()
+
+
 def build_application(settings: Settings) -> Application:
-    application = Application.builder().token(settings.telegram_bot_token).build()
+    application = (
+        Application.builder()
+        .token(settings.telegram_bot_token)
+        .post_shutdown(close_openai_client)
+        .build()
+    )
     application.bot_data.update(
         settings=settings,
         openai_client=AsyncOpenAI(api_key=settings.openai_api_key),

@@ -28,7 +28,9 @@ class TrimHistoryTests(unittest.TestCase):
 
         trim_history(history, max_turns=2)
 
-        self.assertEqual([message["content"] for message in history], ["2", "3", "4", "5"])
+        self.assertEqual(
+            [message["content"] for message in history], ["2", "3", "4", "5"]
+        )
 
 
 if __name__ == "__main__":
